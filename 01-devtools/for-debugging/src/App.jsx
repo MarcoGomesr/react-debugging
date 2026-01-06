@@ -1,12 +1,11 @@
-import Counter from "./components/Counter";
-
+//import Counter from "./components/Counter";
+import Dashboard from "./components/Dashboard";
 function App() {
-  
-
-  return (
-    <Counter />
-  );
-  
+    return (
+        <>
+            <Dashboard />
+        </>
+    );
 }
 
 export default App;
