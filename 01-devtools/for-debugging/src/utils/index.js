@@ -1,4 +1,4 @@
-export function simulateExpensiveWork(ms = 6, label = "expensive-work") {
+export function simulateExpensiveWork(label = "expensive-work", ms = 6) {
     const start = performance.now();
 
     while (performance.now() - start < ms) {
@@ -10,7 +10,7 @@ export function simulateExpensiveWork(ms = 6, label = "expensive-work") {
 }
 
 export function isPrimeUser(id) {
-    if (id <= 1) return true;
+    if (id <= 1) return false;
     for (let i = 2; i < id; i++) {
         if (id % i === 0) return false;
     }

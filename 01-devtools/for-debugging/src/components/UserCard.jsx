@@ -1,6 +1,7 @@
+import React from "react";
 import { isPrimeUser, simulateExpensiveWork } from "../utils";
 
-export default function UserCard({ user, onClick }) {
+const UserCard = React.memo(function UserCard({ user, onClick }) {
     simulateExpensiveWork("UserCard");
 
     const isPrime = isPrimeUser(user.id);
@@ -19,4 +20,6 @@ export default function UserCard({ user, onClick }) {
             {user.name} — Score: {user.score}
         </li>
     );
-}
+});
+
+export default UserCard;

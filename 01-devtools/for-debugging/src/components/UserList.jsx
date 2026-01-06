@@ -1,6 +1,7 @@
 import UserCard from "./UserCard";
+import React from "react";
 
-export default function UserList({ users, onSelect }) {
+const UserList = React.memo(function UserList({ users, onSelect }) {
     return (
         <div className="flex flex-col">
             <h2 className="text-3xl p-2">User List</h2>
@@ -11,4 +12,6 @@ export default function UserList({ users, onSelect }) {
             </ul>
         </div>
     );
-}
+});
+
+export default UserList;

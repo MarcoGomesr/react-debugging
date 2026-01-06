@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Filters from "./Filters";
 import StatsPanel from "./StatsPanel";
 import UserList from "./UserList";
@@ -16,7 +16,13 @@ export default function Dashboard() {
     const [selectedUser, setSelectedUser] = useState(null);
     const [minScore, setMinScore] = useState(50);
 
-    const filteredUsers = users.filter((u) => u.score > minScore);
+    const filteredUsers = useMemo(() => {
+        return users.filter((u) => u.score >= minScore);
+    }, [users, minScore]);
+
+    const handleSelect = useCallback((user) => {
+        setSelectedUser(user);
+    }, []);
 
     return (
         <div className="flex flex-col">
@@ -45,7 +51,7 @@ export default function Dashboard() {
 
             <UserList
                 users={filteredUsers}
-                onSelect={(user) => setSelectedUser(user)}
+                onSelect={handleSelect}
             />
 
             <div className="text-5xl text-center m-2">

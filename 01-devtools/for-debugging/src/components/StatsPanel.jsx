@@ -1,6 +1,7 @@
 import { simulateExpensiveWork } from "../utils";
+import React from "react";
 
-export default function StatsPanel({ users, theme, selectedUser }) {
+const StatsPanel = React.memo(function StatsPanel({ users, theme, selectedUser }) {
     simulateExpensiveWork("StatsPanel");
 
     const totalScore = users.reduce((sum, u) => sum + u.score, 0);
@@ -18,4 +19,6 @@ export default function StatsPanel({ users, theme, selectedUser }) {
             </p>
         </div>
     );
-}
+});
+
+export default StatsPanel;
