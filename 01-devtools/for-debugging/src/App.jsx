@@ -1,9 +1,9 @@
-//import Counter from "./components/Counter";
-import Dashboard from "./components/Dashboard";
+import Counter from "./components/Counter";
+// import Dashboard from "./components/Dashboard";
 function App() {
     return (
         <>
-            <Dashboard />
+            <Counter />
         </>
     );
 }
