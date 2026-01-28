@@ -1,16 +1,57 @@
-function App() {
-  return (
-    <div className="flex flex-col items-center">
-      <h1 className="text-xl p-4 m-4">Start Coding in React 19</h1>
-      <p className="bg-gray-300 p-2 rounded-sm text-3xl">
-        <a 
-          href="https://www.youtube.com/watch?v=hiiGUjEkzbM&list=PLIJrr73KDmRw-T8bdJn3XxVMbH-zlooKb" 
-          target="_blank"
-          className="underline mx-1">Learn React 19 With Code</a>
-        <span>▶️</span>  
-      </p>
-    </div>
-  );
-}
+import { useEffect, useEffectEvent, useState } from "react";
 
-export default App;
+export default function App() {
+    const [count, setCount] = useState(1);
+
+   /* BUG 01: INFINITE LOOP */
+    useEffect(() => {
+        setCount(count + 1);
+    }, [count]);
+
+
+    /* BUG 02: MISSING DEPENDENCIES */
+    useEffect(() => {
+        console.log("Count is", count);
+    }, []);
+
+
+    /* BUG 03: OVER-FETCHING DATA */
+    useEffect(() => {
+      fetch("/api/data")
+        .then(res => res.json())
+        .then(console.log("got data"));
+    });
+
+    /* BUG 04: STALE CLOSURE */
+    useEffect(() => {
+      const id = setInterval(() => {
+        console.log(count);
+      }, 1000);
+
+      return () => clearInterval(id);
+    }, []);
+
+    /* BUG 05: DERIVED STATE IN useEffect */
+    const [double, setDouble] = useState(0);
+
+    useEffect(() => {
+      setDouble(count * 2);
+    }, [count]);
+
+    /* BUG 06: MISSING CLEANUP */
+    const handleResize = () => {
+      console.log("Resized")
+    }
+    useEffect(() => {
+      window.addEventListener("resize", handleResize);
+    }, []);
+
+    return (
+        <div style={{ padding: 20 }}>
+            <h2>useEffect Debugging</h2>
+            <button onClick={() => setCount((c) => c + 1)}>
+                Count: {count}
+            </button>
+        </div>
+    );
+}
